@@ -84,7 +84,7 @@ Submit one of the checked-in LTX 2.5 API workflows — [image-to-video](./video_
 }
 ```
 
-`workflow` must contain a ComfyUI API-format workflow; the empty object above only shows the request structure. Text-to-video jobs carry no source frame, so they omit `images` entirely. Results are returned in `output.images[]` and/or `output.videos[]`. S3 output is supported when configured; otherwise artifacts are returned inline.
+`workflow` must contain a ComfyUI API-format workflow; the empty object above only shows the request structure. Text-to-video jobs carry no source frame, so they omit `images` entirely. The `image` value can also be an https link to the picture instead of base64. By default only links on `raw.githubusercontent.com` are accepted; set `IMAGE_URL_HOSTS` (comma separated) to allow other hosts. Results are returned in `output.images[]` and/or `output.videos[]`. S3 output is supported when configured; otherwise artifacts are returned inline.
 
 ## Option 2: Run as an interactive pod
 
